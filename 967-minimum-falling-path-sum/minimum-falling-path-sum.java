@@ -12,7 +12,7 @@ class Solution {
         return res;
     }
     public int solve(int i, int j, int matrix[][],int dp[][]){
-        if(j>matrix.length-1 || j<0){
+        if(j>matrix.length-1 || j<0 || i<0 || i>matrix.length){
             return Integer.MAX_VALUE;
         }
         if(i==matrix.length-1){
