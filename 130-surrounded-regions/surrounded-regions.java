@@ -1,73 +1,65 @@
+class Pair{
+    int row;
+    int col;
+    Pair(int r, int c){
+        row=r;
+        col=c;
+    }
+}
 class Solution {
     public void solve(char[][] board) {
-        int n = board.length;
-        int m = board[0].length;
-        int vis[][] = new int[n][m];
-        for (int it[] : vis) {
-            Arrays.fill(it, 0);
+        int m = board.length;
+        int n = board[0].length;
+
+        int visited[][] = new int[m][n];
+
+        for(int i=0;i<n;i++){
+            if(visited[0][i]==0 && board[0][i]=='O'){
+                bfs(0,i,board,visited);
+            }
+            if(visited[m-1][i] ==0 && board[m-1][i]=='O'){
+                bfs(m-1,i,board,visited);
+            }
         }
+        for(int i=0;i<m;i++){
+            if(visited[i][0]==0 && board[i][0]=='O'){
+                bfs(i,0,board,visited);
+            }
+
+            if(visited[i][n-1]==0 && board[i][n-1]=='O'){
+                bfs(i,n-1,board,visited);
+            }
+        }
+
+        for(int i=0;i<m;i++){
+            for(int j=0;j<n;j++){
+                if(visited[i][j]==0 && board[i][j]=='O'){
+                    board[i][j]='X';
+                }
+            }
+        }
+    }
+    public void bfs(int r, int c, char board[][], int visited[][]){
+        visited[r][c]=1;
         Queue<Pair> q = new LinkedList<>();
-        for (int i = 0; i < m; i++) {
-            if (board[0][i] == 'O' && vis[0][i] == 0) {
-                q.add(new Pair(0, i));
-                vis[0][i] = 1;
-            }
-            if (board[n - 1][i] == 'O' && vis[n - 1][i] == 0) {
-                q.add(new Pair(n - 1, i));
-                vis[n - 1][i] = 1;
-            }
-        }
-        for (int i = 0; i < n; i++) {
-            if (board[i][0] == 'O' && vis[i][0] == 0) {
-                q.add(new Pair(i, 0));
-                vis[i][0] = 1;
-            }
-            if (board[i][m - 1] == 'O' && vis[i][m - 1] == 0) {
-                q.add(new Pair(i, m - 1));
-                vis[i][m - 1] = 1;
-            }
-        }
+        q.add(new Pair(r, c));
+        while(!q.isEmpty()){
+            Pair p = q.poll();
+            int row = p.row;
+            int col = p.col;
 
-        int mrow[] = { -1, 0, 1, 0 };
-        int mcol[] = { 0, 1, 0, -1 };
-        while (!q.isEmpty()) {
-            Pair curr = q.poll();
-            int x = curr.x;
-            int y = curr.y;
+            int mrow[] ={-1,0,1,0};
+            int mcol[] ={0,1,0,-1};
 
-            for (int i = 0; i < 4; i++) {
-                int nrow = x + mrow[i];
-                int ncol = y + mcol[i];
+            for(int i=0;i<4;i++){
+                int nrow = row+mrow[i];
+                int ncol = col+mcol[i];
 
-                if (nrow >= 0 && nrow < n && ncol >= 0 && ncol < m && vis[nrow][ncol] == 0
-                        && board[nrow][ncol] == 'O') {
-                    vis[nrow][ncol] = 1;
+                if(nrow>=0 && ncol>=0 && nrow<board.length && ncol<board[0].length && visited[nrow][ncol]==0 && board[nrow][ncol]=='O'){
+                    visited[nrow][ncol]=1;
                     q.add(new Pair(nrow, ncol));
                 }
             }
         }
-
-        for (char it[] : board) {
-            Arrays.fill(it, 'X');
-        }
-
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < m; j++) {
-                if (vis[i][j] == 1) {
-                    board[i][j] = 'O';
-                }
-            }
-        }
-
-    }
-}
-
-class Pair {
-    int x;
-    int y;
-
-    Pair(int i, int j) {
-        x = i;
-        y = j;
     }
 }
