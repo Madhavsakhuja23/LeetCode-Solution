@@ -7,23 +7,30 @@ class Solution {
         // }
         // return solve(0,0,triangle,dp);
 
-        dp[0][0]=triangle.get(0).get(0);
+        // dp[0][0]=triangle.get(0).get(0);
+        int prev[] = new int[triangle.size()];
+        prev[0]=triangle.get(0).get(0);
         for(int i=1;i<triangle.size();i++){
+            int curr[] = new int[triangle.size()];
             for(int j=0;j<=i;j++){
                 int up = Integer.MAX_VALUE;
                 int left = Integer.MAX_VALUE;
                 if(j<i){
-                    up=dp[i-1][j];
+                    up=prev[j];
                 }
                 if(j-1>=0 && i-1>=0){
-                    left = dp[i-1][j-1];
+                    left = prev[j-1];
                 }
-                dp[i][j] = triangle.get(i).get(j) + Math.min(up,left);
+                curr[j] = triangle.get(i).get(j) + Math.min(up,left);
             }
+            prev=curr;
         }
         int res = Integer.MAX_VALUE;
+        // for(int i=0;i<triangle.size();i++){
+        //     res = Math.min(res, dp[triangle.size()-1][i]);
+        // }
         for(int i=0;i<triangle.size();i++){
-            res = Math.min(res, dp[triangle.size()-1][i]);
+            res = Math.min(res, prev[i]);
         }
         return res;
     }
