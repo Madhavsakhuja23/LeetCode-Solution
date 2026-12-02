@@ -2,10 +2,30 @@ class Solution {
     public int minimumTotal(List<List<Integer>> triangle) {
         int n = triangle.size();
         int dp[][] = new int[n][n];
-        for(int it[]: dp){
-            Arrays.fill(it,Integer.MAX_VALUE);
+        // for(int it[]: dp){
+        //     Arrays.fill(it,Integer.MAX_VALUE);
+        // }
+        // return solve(0,0,triangle,dp);
+
+        dp[0][0]=triangle.get(0).get(0);
+        for(int i=1;i<triangle.size();i++){
+            for(int j=0;j<=i;j++){
+                int up = Integer.MAX_VALUE;
+                int left = Integer.MAX_VALUE;
+                if(j<i){
+                    up=dp[i-1][j];
+                }
+                if(j-1>=0 && i-1>=0){
+                    left = dp[i-1][j-1];
+                }
+                dp[i][j] = triangle.get(i).get(j) + Math.min(up,left);
+            }
         }
-        return solve(0,0,triangle,dp);
+        int res = Integer.MAX_VALUE;
+        for(int i=0;i<triangle.size();i++){
+            res = Math.min(res, dp[triangle.size()-1][i]);
+        }
+        return res;
     }
     public int solve(int i, int j, List<List<Integer>> triangle, int dp[][]){
         if(i==triangle.size()-1){
