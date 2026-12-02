@@ -1,49 +1,49 @@
 class Solution {
     public int[] findOrder(int numCourses, int[][] prerequisites) {
-        int inDegree[] = new int[numCourses];
-
+        Queue<Integer> q = new LinkedList<>();
+        int V = numCourses;
+        int e = prerequisites.length;
         ArrayList<ArrayList<Integer>> adj = new ArrayList<>();
-        int ans[] = new int[numCourses];
-
-        for(int i=0;i<numCourses;i++){
+        for(int i=0;i<V;i++){
             adj.add(new ArrayList<>());
         }
-
-        for(int i=0;i<prerequisites.length;i++){
+        
+        for(int i=0;i<e;i++){
             int u = prerequisites[i][0];
             int v = prerequisites[i][1];
 
             adj.get(v).add(u);
         }
 
-        for(int i =0;i<numCourses;i++){
-            for(int it: adj.get(i)){
-                inDegree[it]++;
+        int inDegree[] = new int[V];
+        for(int i =0;i<V;i++){
+            for(int adjacentNode: adj.get(i)){
+                inDegree[adjacentNode]++;
             }
         }
 
-        Queue<Integer> q = new LinkedList<>();
-        for(int i=0;i<numCourses;i++){
+        for(int i=0;i<V;i++){
             if(inDegree[i]==0){
                 q.add(i);
             }
         }
 
-        int cnt=0;
+        int res[] = new int[V];
+        int cnt = 0;
         while(!q.isEmpty()){
             int node = q.poll();
-            ans[cnt++]=node;
+            res[cnt++]=node;
 
-            for(int it: adj.get(node)){
-                inDegree[it]--;
-                if(inDegree[it]==0){
-                    q.add(it);
+            for(int adjacentNode: adj.get(node)){
+                inDegree[adjacentNode]--;
+                if(inDegree[adjacentNode]==0){
+                    q.add(adjacentNode);
                 }
             }
         }
-        if(cnt<numCourses-1){
-            return new int[0];
+        if(cnt==V){
+            return res;
         }
-        return ans;
+        return new int[]{};
     }
 }
