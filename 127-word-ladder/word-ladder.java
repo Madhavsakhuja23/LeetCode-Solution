@@ -1,41 +1,65 @@
-class Pair {
-    String w;
-    int tm;
-
-    Pair(String s, int d) {
-        w = s;
-        tm = d;
-    }
-}
-
 class Solution {
     public int ladderLength(String beginWord, String endWord, List<String> wordList) {
-        Queue<Pair> q = new LinkedList<>();
-        HashSet<String> st = new HashSet<>();
-
-        for (String word : wordList) {
-            st.add(word);
+        // 1. Find endWord's node index (returns -1 if missing)
+        int endIndex = wordList.indexOf(endWord);
+        if (endIndex == -1) {
+            return 0;
         }
-        st.remove(beginWord);
-        q.add(new Pair(beginWord, 1));
-        while (!q.isEmpty()) {
-            String word = q.peek().w;
-            int d = q.poll().tm;
-            if (word.equals(endWord)) {
-                return d;
-            }
-            for (int i = 0; i < word.length(); i++) {
-                for (char c = 'a'; c <= 'z'; c++) {
-                    char replacedArray[] = word.toCharArray();
-                    replacedArray[i] = c;
-                    String replacedWord = new String(replacedArray);
-                    if (st.contains(replacedWord)) {
-                        st.remove(replacedWord);
-                        q.add(new Pair(replacedWord, d + 1));
-                    }
+
+        // Put all words in one list: indices 0..n-1 are wordList, index n is beginWord
+        List<String> words = new ArrayList<>(wordList);
+        words.add(beginWord);
+        int totalNodes = words.size();
+        int startIndex = totalNodes - 1;
+
+        // 2. Build adjacency list for words instead of 26 characters
+        ArrayList<ArrayList<Integer>> adj = new ArrayList<>();
+        for (int i = 0; i < totalNodes; i++) {
+            adj.add(new ArrayList<>());
+        }
+
+        // Connect any two words that differ by exact 1 character
+        for (int i = 0; i < totalNodes; i++) {
+            for (int j = i + 1; j < totalNodes; j++) {
+                if (diffByOne(words.get(i), words.get(j))) {
+                    adj.get(i).add(j);
+                    adj.get(j).add(i);
                 }
             }
         }
-        return 0;
+
+        // 3. Same BFS logic, starting from beginWord's index with distance = 1
+        int[] dis = new int[totalNodes];
+        Arrays.fill(dis, Integer.MAX_VALUE);
+        Queue<Integer> q = new LinkedList<>();
+        
+        q.add(startIndex);
+        dis[startIndex] = 1;
+
+        while (!q.isEmpty()) {
+            int node = q.poll();
+            int distance = dis[node];
+
+            for (int adjacentNode : adj.get(node)) {
+                if (dis[adjacentNode] > distance + 1) {
+                    dis[adjacentNode] = distance + 1;
+                    q.add(adjacentNode);
+                }
+            }
+        }
+
+        // 4. Return shortest word-sequence length to endWord
+        return dis[endIndex] == Integer.MAX_VALUE ? 0 : dis[endIndex];
+    }
+
+    private boolean diffByOne(String s1, String s2) {
+        int diff = 0;
+        for (int i = 0; i < s1.length(); i++) {
+            if (s1.charAt(i) != s2.charAt(i)) {
+                diff++;
+                if (diff > 1) return false;
+            }
+        }
+        return diff == 1;
     }
 }
