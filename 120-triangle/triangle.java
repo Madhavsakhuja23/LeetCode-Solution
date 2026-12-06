@@ -18,7 +18,7 @@ class Solution {
                 if(j<i){
                     up=prev[j];
                 }
-                if(j-1>=0 && i-1>=0){
+                if(j-1>=0){
                     left = prev[j-1];
                 }
                 curr[j] = triangle.get(i).get(j) + Math.min(up,left);
