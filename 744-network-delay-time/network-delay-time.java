@@ -1,9 +1,9 @@
 class Pair{
-    int n;
-    int w;
-    Pair(int node, int wt){
-        n=node;
-        w=wt;
+    int node;
+    int wt;
+    Pair(int n, int w){
+        node = n;
+        wt=w;
     }
 }
 class Solution {
@@ -13,36 +13,41 @@ class Solution {
             adj.add(new ArrayList<>());
         }
         for(int i=0;i<times.length;i++){
-            adj.get(times[i][0]).add(new Pair(times[i][1], times[i][2]));
+            int u = times[i][0];
+            int v = times[i][1];
+            int wt = times[i][2];
+
+            adj.get(u).add(new Pair(v, wt));
         }
+
+        PriorityQueue<Pair> pq = new PriorityQueue<>((a,b)->Integer.compare(a.wt, b.wt));
         int dis[] = new int[n+1];
         Arrays.fill(dis, Integer.MAX_VALUE);
+        pq.add(new Pair(k, 0));
         dis[k]=0;
-        PriorityQueue<Pair> q = new PriorityQueue<>((a,b) -> a.w-b.w);
-        q.add(new Pair(k,0));
-        while(!q.isEmpty()){
-            Pair curr = q.poll();
-            int node = curr.n;
-            int wt = curr.w;
+        while(!pq.isEmpty()){
+            Pair curr = pq.poll();
+            int node = curr.node;
+            int wt = curr.wt;
+            if(wt > dis[node]){
+                continue;
+            }
             for(Pair it: adj.get(node)){
-                int adjNode = it.n;
-                int adjWt = it.w;
-
-                if(adjWt+wt < dis[adjNode]){
-                    dis[adjNode]=adjWt+wt;
-                    q.add(new Pair(adjNode, dis[adjNode]));
+                int adjacentNode = it.node;
+                int adjacentNodeWt = it.wt;
+                if(dis[adjacentNode]>wt+adjacentNodeWt){
+                    dis[adjacentNode] =wt+adjacentNodeWt;
+                    pq.add(new Pair(adjacentNode, wt+adjacentNodeWt));
                 }
             }
         }
+        int res = Integer.MIN_VALUE;
         for(int i=1;i<=n;i++){
             if(dis[i]==Integer.MAX_VALUE){
                 return -1;
             }
+            res = Math.max(res, dis[i]);
         }
-        int ans = 0;
-        for(int i=1;i<=n;i++){
-            ans=Math.max(ans, dis[i]);
-        }
-        return ans;
+        return res;
     }
 }
