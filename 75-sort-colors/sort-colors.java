@@ -1,19 +1,21 @@
 class Solution {
-    public void sortColors(int[] nums) {
-      HashMap<Integer, Integer> mp = new HashMap<>();
-      int n = nums.length;
-      for(int i=0;i<n;i++){
-        mp.put(nums[i], mp.getOrDefault(nums[i], 0)+1);
-      }  
-      int k=0;
-      for(int i=0;i<3;i++){
-        int x = mp.getOrDefault(i, 0);
-        if(x==0){
-            continue;
+    public void sortColors(int[] arr) {
+        int n = arr.length;
+        int lo=0;
+        int mid = 0;
+        int hi = n-1;
+        while(mid<=hi){
+            if(arr[mid]==0){
+                int tmp = arr[lo];
+                arr[lo++]=arr[mid];
+                arr[mid++]=tmp;
+            }else if(arr[mid]==1){
+                mid++;
+            }else{
+                int tmp = arr[hi];
+                arr[hi--]=arr[mid];
+                arr[mid]=tmp;
+            }
         }
-        for(int j=0;j<x;j++){
-            nums[k++]=i;
-        }
-      }
     }
 }
