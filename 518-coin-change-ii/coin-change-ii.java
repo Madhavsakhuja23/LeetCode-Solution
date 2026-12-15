@@ -8,24 +8,47 @@ class Solution {
 
         // return solve(n-1,coins,amount,dp);
 
-        for (int target = 0; target <= amount; target++) {
-            if (target % coins[0] == 0) {
-                dp[0][target] = 1;
+        // for (int target = 0; target <= amount; target++) {
+        //     if (target % coins[0] == 0) {
+        //         dp[0][target] = 1;
+        //     }
+        // }
+
+        // for (int indx = 1; indx < n; indx++) {
+        //     for (int target = 0; target <= amount; target++) {
+        //         int notTake = dp[indx - 1][target];
+        //         int take = 0;
+        //         if (coins[indx] <= target) {
+        //             take = dp[indx][target - coins[indx]];
+        //         }
+        //         dp[indx][target]=take+notTake;
+        //     }
+        // }
+        // return dp[n-1][amount];
+
+        int prev[] = new int[amount+1];
+
+        for(int target=0;target<=amount;target++){
+            if(target%coins[0]==0){
+                prev[target]=1;
             }
         }
 
         for (int indx = 1; indx < n; indx++) {
+            int curr[] = new int[amount+1];
             for (int target = 0; target <= amount; target++) {
-                int notTake = dp[indx - 1][target];
+                int notTake = prev[target];
                 int take = 0;
                 if (coins[indx] <= target) {
-                    take = dp[indx][target - coins[indx]];
+                    take = curr[target - coins[indx]];
                 }
-                dp[indx][target]=take+notTake;
+               curr[target]=take+notTake;
             }
+            prev= curr;
         }
-        return dp[n-1][amount];
+        return prev[amount];
     }
+
 
     public int solve(int indx, int coins[], int target, int dp[][]) {
         if (indx == 0) {
