@@ -27,7 +27,29 @@ class Solution {
         // }
         // return dp[n - 1][amount]==(int)(1e9)?-1:dp[n - 1][amount];
 
-        int prev[] = new int[amount+1];
+        // int prev[] = new int[amount+1];
+        // Arrays.fill(prev,(int)1e9);
+        // for (int target = 0; target <= amount; target++) {
+        //     if (target % coins[0] == 0) {
+        //         prev[target] = target / coins[0];
+        //     }
+        // }
+
+        // for (int i = 1; i < n; i++) {
+        //     int curr[] = new int[amount+1];
+        //     for (int target = 0; target <= amount; target++) {
+        //         int notTake = 0 + prev[target];
+        //         int take = Integer.MAX_VALUE;
+        //         if (coins[i] <= target) {
+        //             take = 1 + curr[target - coins[i]];
+        //         }
+        //         curr[target] = Math.min(notTake, take);
+        //     }
+        //     prev=curr;
+        // }
+        // return prev[amount]==(int)(1e9)?-1:prev[amount];
+
+         int prev[] = new int[amount+1];
         Arrays.fill(prev,(int)1e9);
         for (int target = 0; target <= amount; target++) {
             if (target % coins[0] == 0) {
@@ -36,16 +58,14 @@ class Solution {
         }
 
         for (int i = 1; i < n; i++) {
-            int curr[] = new int[amount+1];
             for (int target = 0; target <= amount; target++) {
                 int notTake = 0 + prev[target];
                 int take = Integer.MAX_VALUE;
                 if (coins[i] <= target) {
-                    take = 1 + curr[target - coins[i]];
+                    take = 1 + prev[target - coins[i]];
                 }
-                curr[target] = Math.min(notTake, take);
+                prev[target] = Math.min(notTake, take);
             }
-            prev=curr;
         }
         return prev[amount]==(int)(1e9)?-1:prev[amount];
     }
