@@ -26,6 +26,28 @@ class Solution {
         // }
         // return dp[n-1][amount];
 
+        // int prev[] = new int[amount+1];
+
+        // for(int target=0;target<=amount;target++){
+        //     if(target%coins[0]==0){
+        //         prev[target]=1;
+        //     }
+        // }
+
+        // for (int indx = 1; indx < n; indx++) {
+        //     int curr[] = new int[amount+1];
+        //     for (int target = 0; target <= amount; target++) {
+        //         int notTake = prev[target];
+        //         int take = 0;
+        //         if (coins[indx] <= target) {
+        //             take = curr[target - coins[indx]];
+        //         }
+        //        curr[target]=take+notTake;
+        //     }
+        //     prev= curr;
+        // }
+        // return prev[amount];
+
         int prev[] = new int[amount+1];
 
         for(int target=0;target<=amount;target++){
@@ -35,16 +57,14 @@ class Solution {
         }
 
         for (int indx = 1; indx < n; indx++) {
-            int curr[] = new int[amount+1];
             for (int target = 0; target <= amount; target++) {
                 int notTake = prev[target];
                 int take = 0;
                 if (coins[indx] <= target) {
-                    take = curr[target - coins[indx]];
+                    take = prev[target - coins[indx]];
                 }
-               curr[target]=take+notTake;
+               prev[target]=take+notTake;
             }
-            prev= curr;
         }
         return prev[amount];
     }
