@@ -1,13 +1,24 @@
 class Solution {
     public int majorityElement(int[] nums) {
-        HashMap<Integer,Integer> mp = new HashMap<>();
         int n = nums.length;
-        for(int i=0;i<n;i++){
-            mp.put(nums[i], mp.getOrDefault(nums[i], 0)+1);
-            if(mp.get(nums[i])>(n/2)){
-                return nums[i];
+        int count = 0;
+        int candidate=-1;
+        for(int num: nums){
+            if(count==0){
+                candidate = num;
+                count=1;
+            }else if(num==candidate){
+                count++;
+            }else{
+                count--;
+            }
+        }   
+        count = 0;
+        for(int num:nums){
+            if(num==candidate){
+                count++;
             }
         }
-        return -1;
+        return count>n/2 ? candidate:-1;
     }
 }
